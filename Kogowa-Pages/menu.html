@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kogowa | Menu</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav menu-nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="Kogowa home">
+      <img src="assets/images/logo.png" alt="Kogowa">
+    </a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__menu">
+      <ul class="nav__links">
+        <li><a href="about.html">Behind the Bite</a></li>
+        <li><a href="#menu" class="is-active" aria-current="page">Hungry?</a></li>
+        <li><a href="#customize">Lets Cook!</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="about.html#contact">Contact Us</a></li>
+      </ul>
+      <a href="#" class="btn nav__cta">Sweet Section</a>
+      <a href="login.html" class="nav__user" aria-label="Sign in">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
+          <circle cx="20" cy="20" r="18"/><circle cx="20" cy="15.5" r="6"/>
+          <path d="M8.5 32c2.5-5 6.6-7.4 11.5-7.4S29 27 31.5 32"/>
+        </svg>
+      </a>
+    </nav>
+  </header>
+  <main><p class="loading">Loading the menu...</p></main>
+  <dialog>
+    <button aria-label="Close" id="close">×</button>
+    <h2></h2>
+    <div id="items"></div>
+  </dialog>
+  <script>
+    (async () => {
+      const main = document.querySelector("main");
+      const loadScript = src => new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error("Could not load " + src));
+        document.body.append(script);
+      });
+
+      try {
+        const response = await fetch("assets/menu/menu.svg");
+        if (!response.ok) throw new Error("Could not load the menu artwork: " + response.status);
+        main.innerHTML = await response.text();
+        await loadScript("js/menu.js");
+        await loadScript("js/custom.js");
+        await loadScript("js/main.js");
+      } catch (error) {
+        console.error("Kogowa menu failed to load.", error);
+        main.textContent = "The menu could not be loaded. Open this site through a local web server and try again.";
+      }
+    })();
+  </script>
+</body>
+</html>

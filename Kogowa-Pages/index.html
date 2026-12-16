@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kogowa | Korean Corndogs in Beirut</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="Kogowa home"><img src="assets/images/logo.png" alt="Kogowa" /></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav__menu">
+      <ul class="nav__links">
+        <li><a href="about.html">Behind the Bite</a></li>
+        <li><a href="menu.html">Hungry?</a></li>
+        <li><a href="#crunch">Lets Cook!</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="about.html#contact">Contact Us</a></li>
+      </ul>
+      <a href="#" class="btn nav__cta">Sweet Section</a>
+      <a href="login.html" class="nav__user" aria-label="Sign in">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="15.5" r="6"/><path d="M8.5 32c2.5-5 6.6-7.4 11.5-7.4S29 27 31.5 32"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero hero--home">
+      <img class="hero__img" src="assets/images/home-hero.jpg" alt="Kogowa shop front in Beirut" />
+      <div class="hero__content">
+        <h1 class="display">HUNGRYYYYYY?</h1>
+        <a href="menu.html" class="btn btn--red">How far can you go?</a>
+      </div>
+    </section>
+    <div class="navy-band"></div>
+
+    <!-- ================= WHO'S BEHIND THE BITE ================= -->
+    <section class="behind grid-bg" id="behind">
+      <div class="behind__head reveal">
+        <h2 class="display">Who’s Behind The Bite?</h2>
+        <h3>From Korea To Beirut!</h3>
+        <p>From Korea crunch to Beirut bites! Kogowa landed in Beirut in 2025 to shake up Lebanon’s street food scene with crispy coatings, stretchy cheese, and crazy good toppings packed with fun in every bite!</p>
+      </div>
+      <img class="behind__char" src="assets/images/char-wink.png" alt="Kogowa mascot holding two corndogs" />
+      <div class="behind__side reveal">
+        <p class="kogo-loco display">Kogo<br />Loco!</p>
+        <a href="about.html" class="btn btn--yellow">Unwrap our story</a>
+      </div>
+    </section>
+
+    <!-- ================= MENU CAROUSEL ================= -->
+    <section class="menu" id="menu">
+      <svg class="wave wave--top" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V30C1320 55 1200 55 1080 35S840 5 720 25 480 60 360 40 120 5 0 30Z"/></svg>
+      <div class="menu__inner">
+        <div class="menu__head reveal">
+          <h2 class="display">WELCOME&nbsp; TO YOUR NEW CRAVING !</h2>
+          <h3>What’s your pick?</h3>
+        </div>
+
+        <div class="carousel" data-carousel>
+          <div class="carousel__track">
+            <article class="card" data-name="Kogo Classic">
+              <img src="assets/images/menu-kogo-classic.jpg" alt="Classic corndog with mustard" loading="lazy" />
+              <div class="card__body">
+                <div><h4 class="card__title display">Kogo Classic</h4><p class="card__price">$4/piece</p></div>
+                <div class="card__actions">
+                  <div class="qty"><button data-minus aria-label="Less">-</button><output>1</output><button data-plus aria-label="More">+</button></div>
+                  <button class="btn btn--red" data-add>Add To Cart</button>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-name="Oh My Kogo">
+              <img src="assets/images/menu-oh-my-kogo.jpg" alt="Crispy potato-crusted Korean corndog" loading="lazy" />
+              <div class="card__body">
+                <div><h4 class="card__title display">Oh My Kogo</h4><p class="card__price">$4/piece</p></div>
+                <div class="card__actions">
+                  <div class="qty"><button data-minus aria-label="Less">-</button><output>1</output><button data-plus aria-label="More">+</button></div>
+                  <button class="btn btn--red" data-add>Add To Cart</button>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-name="Kogo Dog">
+              <img src="assets/images/menu-kogo-dog.jpg" alt="Hot dog with ketchup and mustard" loading="lazy" />
+              <div class="card__body">
+                <div><h4 class="card__title display">Kogo Dog</h4><p class="card__price">$5/piece</p></div>
+                <div class="card__actions">
+                  <div class="qty"><button data-minus aria-label="Less">-</button><output>1</output><button data-plus aria-label="More">+</button></div>
+                  <button class="btn btn--red" data-add>Add To Cart</button>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-name="Kogo Duo">
+              <img src="assets/images/menu-kogo-duo.jpg" alt="Two hot dogs with ketchup and mustard" loading="lazy" />
+              <div class="card__body">
+                <div><h4 class="card__title display">Kogo Duo</h4><p class="card__price">$6/piece</p></div>
+                <div class="card__actions">
+                  <div class="qty"><button data-minus aria-label="Less">-</button><output>1</output><button data-plus aria-label="More">+</button></div>
+                  <button class="btn btn--red" data-add>Add To Cart</button>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-name="Kogo Street">
+              <img src="assets/images/menu-kogo-street.jpg" alt="Street-style hot dog with sauce" loading="lazy" />
+              <div class="card__body">
+                <div><h4 class="card__title display">Kogo Street</h4><p class="card__price">$5/piece</p></div>
+                <div class="card__actions">
+                  <div class="qty"><button data-minus aria-label="Less">-</button><output>1</output><button data-plus aria-label="More">+</button></div>
+                  <button class="btn btn--red" data-add>Add To Cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <button class="carousel__next" aria-label="Next item">
+            <svg viewBox="0 0 130 30" fill="none" stroke="currentColor" stroke-width="3"><path d="M0 15H126M114 4l12 11-12 11"/></svg>
+          </button>
+          <div class="carousel__dots" aria-hidden="true"></div>
+        </div>
+      </div>
+      <svg class="wave wave--bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C120 5 240 5 360 25S600 60 720 40 960 5 1080 25 1320 55 1440 30V60H0Z"/></svg>
+    </section>
+
+    <!-- ================= THE CRUNCH ATTACK ================= -->
+    <section class="crunch grid-bg" id="crunch">
+      <div class="crunch__band crunch__band--navy-line"></div>
+      <div class="crunch__band crunch__band--yellow"></div>
+      <div class="crunch__band crunch__band--navy"></div>
+      <div class="crunch__line"></div>
+      <div class="crunch__bottom"></div>
+
+      <h2 class="crunch__title display"><span class="t-navy">THE CRUNCH</span><span class="t-red">ATTACK!</span></h2>
+
+      <div class="crunch__item c-char"><img src="assets/images/char-smile.png" alt="Mascot holding a corndog" /></div>
+      <div class="crunch__item c-fries"><img src="assets/images/fries.png" alt="Fries" /></div>
+      <div class="crunch__item c-plate"><img src="assets/images/corndog-plate.png" alt="Three crispy corndogs" /></div>
+      <div class="crunch__item c-sauce-o"><img src="assets/images/sauce-orange.png" alt="Spicy mayo" /></div>
+      <div class="crunch__item c-sauce-k"><img src="assets/images/sauce-ketchup.png" alt="Ketchup" /></div>
+      <div class="crunch__item c-sauce-m"><img src="assets/images/sauce-mustard.png" alt="Honey mustard" /></div>
+
+      <span class="badge badge--fries">FRIES</span>
+      <span class="badge badge--sauce">SAUCE</span>
+      <div class="combo"><span class="combo__name">Crispy Combo</span><span class="combo__price">10$ Only</span></div>
+      <button class="btn btn--red btn--cart" data-add data-name="Crispy Combo">Add To Cart</button>
+    </section>
+
+    <!-- ================= TWO WAYS TO KOGO ================= -->
+    <section class="ways grid-bg" id="branches">
+      <svg class="wave wave--top" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V60C1300 80 1180 30 1000 45S640 95 420 60 120 20 0 45Z"/></svg>
+      <div class="ways__content reveal">
+        <h2 class="display">TWO WAYS TO KoGo!</h2>
+        <h3 class="display">READY TO GRAB &nbsp;A<br />BITE OF HAPPINESS?</h3>
+        <p class="ways__label">Get Directions:</p>
+        <div class="branches">
+          <a class="branch" href="https://maps.google.com/?q=Kogowa+Gemmayze" target="_blank" rel="noopener"><span>Branch 1</span><span class="branch__dots"></span><span>Gemmayze</span></a>
+          <a class="branch" href="https://maps.google.com/?q=Kogowa+Jal+El+Dib" target="_blank" rel="noopener"><span>Branch 2</span><span class="branch__dots"></span><span>Jal El Dib</span></a>
+        </div>
+      </div>
+      <img class="ways__char" src="assets/images/char-laugh.png" alt="Mascot giving a thumbs up" />
+      <div class="ways__bottom"></div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section class="reviews">
+      <div class="reviews__head reveal">
+        <svg class="burst burst--l" viewBox="0 0 90 130" aria-hidden="true" fill="currentColor"><path d="M8 6l52 22-6 12L2 18z"/><path d="M16 56l58-2 1 14-58 2z" transform="rotate(-0 45 62)"/><path d="M6 118l48-30 8 11-48 30z"/></svg>
+        <h2 class="display">Truly &nbsp;loved by<br />people like you</h2>
+        <svg class="burst burst--r" viewBox="0 0 90 130" aria-hidden="true" fill="currentColor"><path d="M8 6l52 22-6 12L2 18z"/><path d="M16 56l58-2 1 14-58 2z"/><path d="M6 118l48-30 8 11-48 30z"/></svg>
+      </div>
+
+      <div class="reviews__list">
+        <article class="review review--alex">
+          <img class="review__char" src="assets/images/testi-alex.png" alt="" />
+          <div class="review__paper">
+            <h4 class="review__name">Alex</h4>
+            <p class="review__text">Great concept &amp; tasty options! The only downside is that the space feels a little limited, especially when it gets busy.</p>
+            <div class="stars" data-stars="3.5"></div>
+          </div>
+          <span class="tape"></span>
+        </article>
+
+        <article class="review review--goku review--big">
+          <img class="review__char" src="assets/images/testi-goku.png" alt="" />
+          <div class="review__paper">
+            <div class="spiral" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <h4 class="review__name">Son Goku</h4>
+            <p class="review__text">New flavors to explore, new favorites to discover. Every bite brings something exciting, and the vibes make you want to stay a little longer. Yeah, I’ll definitely be back!</p>
+            <div class="stars" data-stars="5"></div>
+          </div>
+          <span class="tape tape--a"></span><span class="tape tape--b"></span>
+        </article>
+
+        <article class="review review--naruto">
+          <img class="review__char" src="assets/images/testi-naruto.png" alt="" />
+          <div class="review__paper">
+            <h4 class="review__name">NARUTO UZUMAK</h4>
+            <p class="review__text">The place has such a fun vibe! Perfect for hanging out with friends and grabbing something different.</p>
+            <div class="stars" data-stars="4.5"></div>
+          </div>
+          <span class="tape tape--a"></span><span class="tape tape--b"></span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C160 0 300 5 420 25S700 70 900 55 1240 10 1440 40V80H0Z"/></svg>
+    <div class="footer__inner">
+      <div class="footer__brand"><img class="footer__logo" src="assets/images/logo-footer.png" alt="Kogowa" /></div>
+      <div class="footer__col">
+        <h4>The Kogo World</h4>
+        <ul>
+          <li><a href="about.html">Behind the Bite</a></li>
+          <li><a href="menu.html">Hungry?</a></li>
+          <li><a href="index.html#crunch">Let’s Cook!</a></li>
+          <li><a href="#">Sweet Section</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Come on in!</h4>
+        <ul>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="about.html#contact">Contact Us</a></li>
+        </ul>
+        <a class="footer__social" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Kogowa Lebanon
+        </a>
+      </div>
+      <div class="footer__news">
+        <h4 class="display">Get the good stuff!</h4>
+        <p>New bites, special drops &amp; Kogowa news.</p>
+        <form class="footer__form" data-newsletter>
+          <input type="email" placeholder="Email Address" aria-label="Email address" required />
+        </form>
+        <p class="footer__copy">© 2025 copyright © 2025 Kogowa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

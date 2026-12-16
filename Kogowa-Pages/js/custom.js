@@ -1,11 +1,6 @@
 const custom=document.createElement('main')
 custom.id='customize';custom.hidden=true
 main.after(custom)
-function navEffect(list){
- list.forEach(el=>el.classList.add('nav-hover'))
-}
-navEffect([157,158,159,160,161].map(i=>layers[i]))
-function goMenu(){location.hash='menu'}
 const basePrice=855 // cents, before selected extras
 const options=[
  [['Basic',255],['Takis',255],['Corn flakes',255]],
@@ -16,10 +11,11 @@ const options=[
 let customLayout,loading
 async function mountCustom(){
  const embedded=document.querySelector('#custom-art')
- const markup=embedded?embedded.textContent:await fetch('custom.svg').then(r=>{if(!r.ok)throw Error();return r.text()})
+ const markup=embedded?embedded.textContent:await fetch('assets/menu/custom.svg').then(r=>{if(!r.ok)throw Error();return r.text()})
  custom.innerHTML=markup
  const svg=custom.querySelector('svg'),root=svg.firstElementChild,L=[...root.children]
  const stage=[...L[11].children],order=[...L[12].children]
+ for(let i=13;i<=20;i++)setShown(L[i],false)
  const saved=readLocal('kogowa-builder',{})
  let qty=saved.qty||1,type=saved.type||'Corndog'
  // Migrate old sauce indexes by name. Mustard is no longer offered.
@@ -167,10 +163,8 @@ async function mountCustom(){
   stage.forEach((node,i)=>visible(node,show[i]))
   writeLocal('kogowa-builder',{version:2,qty,type,picks,previous})
  }
- navEffect([14,15,16,17,18].map(i=>L[i]))
- for(const i of [14,19])action(L[i],'Return to menu',goMenu)
  const jump=()=>L[8].scrollIntoView({block:'start'})
- for(const i of [16,89,92])action(L[i],'Customize your bite',jump)
+ for(const i of [89,92])action(L[i],'Customize your bite',jump)
  const positions=new Map()
  function move(nodes,x,y,k=1,ky=k){
    for(const n of nodes){
@@ -201,6 +195,12 @@ async function mountCustom(){
 let lastMenuY=0
 async function route(){
  const cooking=location.hash==='#customize'
+ const menuLink=document.querySelector('.nav__links a[href="#menu"]')
+ const customizeLink=document.querySelector('.nav__links a[href="#customize"]')
+ menuLink.classList.toggle('is-active',!cooking)
+ customizeLink.classList.toggle('is-active',cooking)
+ if(cooking){menuLink.removeAttribute('aria-current');customizeLink.setAttribute('aria-current','page')}
+ else{customizeLink.removeAttribute('aria-current');menuLink.setAttribute('aria-current','page')}
  if(cooking&&!main.hidden)lastMenuY=scrollY
  main.hidden=cooking;custom.hidden=!cooking
  document.title=cooking?'Kogowa | Customize':'Kogowa | Menu'
