@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservation | Kogowa</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="Kogowa home"><img src="assets/images/logo.png" alt="Kogowa" /></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav__menu">
+      <ul class="nav__links">
+        <li><a href="about.html">Behind the Bite</a></li>
+        <li><a href="index.html">Hungry?</a></li>
+        <li><a href="index.html#crunch">Lets Cook!</a></li>
+        <li><a href="reservation.html" class="is-active">Reservation</a></li>
+        <li><a href="about.html#contact">Contact Us</a></li>
+      </ul>
+      <a href="#" class="btn nav__cta">Sweet Section</a>
+      <a href="login.html" class="nav__user" aria-label="Sign in">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="15.5" r="6"/><path d="M8.5 32c2.5-5 6.6-7.4 11.5-7.4S29 27 31.5 32"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero hero--resv">
+      <img class="hero__img" src="assets/images/reservation-hero.jpg" alt="Server holding two hot dogs in paper trays" />
+      <div class="hero__content">
+        <h1 class="display resv-title">SAVE MY SPOT!</h1>
+        <p class="hero--resv__sub">I'm coming!</p>
+        <a href="index.html#crunch" class="btn btn--red">ORDER NOW</a>
+      </div>
+    </section>
+    <div class="navy-band"></div>
+
+    <!-- ================= BOOKING ================= -->
+    <section class="resv grid-bg" id="book">
+      <h2 class="display resv-title resv__title reveal">YOUR PERFECT SPOT AWAITS</h2>
+      <div class="resv__box reveal">
+        <form class="resv__form" id="resvForm" novalidate>
+          <label class="resv__field"><span>Name</span><input type="text" name="name" autocomplete="given-name" required /></label>
+          <label class="resv__field"><span>Surname</span><input type="text" name="surname" autocomplete="family-name" required /></label>
+          <label class="resv__field"><span>Phone Number</span><input type="tel" name="phone" autocomplete="tel" required /></label>
+          <label class="resv__field"><span>Branch</span>
+            <select name="branch" required>
+              <option value="" selected disabled hidden></option>
+              <option>Gemmayze</option>
+              <option>Jal El Dib</option>
+            </select>
+          </label>
+          <label class="resv__field"><span>Event/AVisit</span>
+            <select name="type" required>
+              <option value="" selected disabled hidden></option>
+              <option>A Visit</option>
+              <option>Birthday</option>
+              <option>Private Event</option>
+            </select>
+          </label>
+          <label class="resv__field"><span>Time</span><input type="time" name="time" required /></label>
+          <label class="resv__field resv__field--wide"><span class="sr-only">Email Address</span><input type="email" name="email" placeholder="Email Address" autocomplete="email" required /></label>
+          <p class="resv__error" aria-live="polite"></p>
+          <div class="resv__bottom">
+            <div class="resv__guests">
+              <span>Guests</span>
+              <div class="resv__stepper">
+                <button type="button" data-guest="-1" aria-label="Fewer guests">-</button>
+                <output name="guests">2</output>
+                <button type="button" data-guest="1" aria-label="More guests">+</button>
+              </div>
+            </div>
+            <button type="submit" class="btn resv__submit">Book Now</button>
+          </div>
+        </form>
+        <img class="resv__img" src="assets/images/reservation-spot.jpg" alt="Kogowa corndogs in branded paper trays" />
+      </div>
+    </section>
+
+    <!-- ================= OUTRO ================= -->
+    <section class="resv-outro">
+      <p>Good food, good vibes,<br />always Kogowa!</p>
+      <a href="#top" class="btn btn--yellow resv-outro__btn" data-top>
+        <svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 38V3M3 12l9-9 9 9"/></svg>
+        Back to the Top
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C160 0 300 5 420 25S700 70 900 55 1240 10 1440 40V80H0Z"/></svg>
+    <div class="footer__inner">
+      <div class="footer__brand"><img class="footer__logo" src="assets/images/logo-footer.png" alt="Kogowa" /></div>
+      <div class="footer__col">
+        <h4>The Kogo World</h4>
+        <ul>
+          <li><a href="about.html">Behind the Bite</a></li>
+          <li><a href="index.html">Hungry?</a></li>
+          <li><a href="index.html#crunch">Let’s Cook!</a></li>
+          <li><a href="#">Sweet Section</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Come on in!</h4>
+        <ul>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="about.html#contact">Contact Us</a></li>
+        </ul>
+        <a class="footer__social" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Kogowa Lebanon
+        </a>
+      </div>
+      <div class="footer__news">
+        <h4 class="display">Get the good stuff!</h4>
+        <p>New bites, special drops &amp; Kogowa news.</p>
+        <form class="footer__form" data-newsletter>
+          <input type="email" placeholder="Email Address" aria-label="Email address" required />
+        </form>
+        <p class="footer__copy">© 2025 copyright © 2025 Kogowa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
