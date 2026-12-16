@@ -24,7 +24,7 @@
         <li><a href="reservation.html">Reservation</a></li>
         <li><a href="about.html#contact">Contact Us</a></li>
       </ul>
-      <a href="#" class="btn nav__cta">Sweet Section</a>
+      <a href="#sweets" class="btn nav__cta">Sweet Section</a>
       <a href="login.html" class="nav__user" aria-label="Sign in">
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4">
           <circle cx="20" cy="20" r="18"/><circle cx="20" cy="15.5" r="6"/>
@@ -50,10 +50,39 @@
         document.body.append(script);
       });
 
+      window.kogowaLayouts = {};
+      const pending = new Map();
+      async function getLayout(name) {
+        const src = "assets/menu/" + name + ".layout.svg";
+        if (location.protocol === "file:") {
+          await loadScript(src + ".js");
+          return window.kogowaLayouts[name];
+        }
+        const response = await fetch(src);
+        if (!response.ok) throw new Error("Could not load " + src);
+        return response.text();
+      }
+      window.loadKogowaArt = name => {
+        if (!pending.has(name)) pending.set(name, getLayout(name).catch(error => {
+          pending.delete(name);
+          throw error;
+        }));
+        return pending.get(name);
+      };
+      // Keep the hidden menu's photos off the network until the menu opens.
+      window.loadPhotos = root => {
+        for (const image of root.querySelectorAll('image[data-photo]')) {
+          image.setAttribute('href', image.dataset.photo);
+          image.removeAttribute('data-photo');
+        }
+      };
+
       try {
-        const response = await fetch("assets/menu/menu.svg");
-        if (!response.ok) throw new Error("Could not load the menu artwork: " + response.status);
-        main.innerHTML = await response.text();
+        if (location.hash === "#customize") {
+          main.textContent = "Loading customization…";
+          window.loadKogowaArt("custom").catch(() => {});
+        }
+        main.innerHTML = await window.loadKogowaArt("menu");
         await loadScript("js/menu.js");
         await loadScript("js/custom.js");
         await loadScript("js/main.js");

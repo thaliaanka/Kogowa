@@ -11,8 +11,9 @@ const options=[
 let customLayout,loading
 async function mountCustom(){
  const embedded=document.querySelector('#custom-art')
- const markup=embedded?embedded.textContent:await fetch('assets/menu/custom.svg').then(r=>{if(!r.ok)throw Error();return r.text()})
+ const markup=embedded?embedded.textContent:await window.loadKogowaArt('custom')
  custom.innerHTML=markup
+ window.loadPhotos(custom)
  const svg=custom.querySelector('svg'),root=svg.firstElementChild,L=[...root.children]
  const stage=[...L[11].children],order=[...L[12].children]
  for(let i=13;i<=20;i++)setShown(L[i],false)
@@ -163,6 +164,8 @@ async function mountCustom(){
   stage.forEach((node,i)=>visible(node,show[i]))
   writeLocal('kogowa-builder',{version:2,qty,type,picks,previous})
  }
+ action(L[90],'Explore Sweet Section',()=>location.hash='sweets')
+ L[91].style.pointerEvents='none'
  const jump=()=>L[8].scrollIntoView({block:'start'})
  for(const i of [89,92])action(L[i],'Customize your bite',jump)
  const positions=new Map()
@@ -191,24 +194,72 @@ async function mountCustom(){
   move([93,94,95,90,91,96],0,2311,k)
  }
  draw();customLayout()
+ // Group the exported artwork with the generated controls in each ingredient row.
+ const sections=rows.map(row=>[...row])
+ const extras=[...range(21,84),86,...range(97,101)].map(i=>L[i])
+ for(const node of [...extras,...controlsForPlus]){
+   if(!node || node.style.display==='none')continue
+   const box=node.getBBox()
+   // Convert local coordinates to the original artboard before mobile offsets.
+   const parent=positions.get(node)||node
+   const matrix=parent.parentNode.getCTM()?.inverse().multiply(node.getCTM())
+   const point=new DOMPoint(box.x+box.width/2,box.y+box.height/2)
+   const center=matrix?point.matrixTransform(matrix).y:point.y
+   const row=Math.max(0,Math.min(3,Math.round((center-1638)/330)))
+   sections[row].push(node)
+ }
+ sections.forEach(section=>revealSection(section,positions))
+ revealSection([L[11],L[9],L[85]],positions)
+ revealSection([L[12],...controls],positions)
+ for(const i of [7,8,90,91,92,93,94,95,96])revealSection([L[i]],positions)
 }
-let lastMenuY=0
+const sweets=document.createElement('section')
+sweets.className='sweet-picks'
+sweets.hidden=true
+sweets.innerHTML='<h1 class="display">Sweet Section</h1><h2>Sweet drinks</h2><div></div><a href="#customize">Back to customization</a>'
+custom.after(sweets)
+for(const name of ['Fiesta','Soda Snap','Zest Fest']){
+ const item=document.createElement('article')
+ item.innerHTML='<h3 class="display"></h3><p></p><button class="btn btn--red">Add to cart</button>'
+ const photo=new Image()
+ photo.alt=''
+ photo.loading='lazy'
+ photo.src='assets/menu/'+{Fiesta:'5fa33fbcd2cd928e','Soda Snap':'a3e04780ff932878','Zest Fest':'b4b38166fd72e39d'}[name]+'.webp'
+ item.prepend(photo)
+ item.querySelector('h3').textContent=name
+ item.querySelector('p').textContent=money(prices[name])
+ item.querySelector('button').onclick=()=>addToCart(name,1)
+ sweets.querySelector('div').append(item)
+}
+let lastMenuY=0,lastCustomY=0
+
 async function route(){
+ const sweet=location.hash==='#sweets'
+ const returning=!sweets.hidden
+ if(sweet&&!custom.hidden)lastCustomY=scrollY
+ sweets.hidden=!sweet
  const cooking=location.hash==='#customize'
  const menuLink=document.querySelector('.nav__links a[href="#menu"]')
  const customizeLink=document.querySelector('.nav__links a[href="#customize"]')
- menuLink.classList.toggle('is-active',!cooking)
+ menuLink.classList.toggle('is-active',!cooking&&!sweet)
  customizeLink.classList.toggle('is-active',cooking)
  if(cooking){menuLink.removeAttribute('aria-current');customizeLink.setAttribute('aria-current','page')}
  else{customizeLink.removeAttribute('aria-current');menuLink.setAttribute('aria-current','page')}
- if(cooking&&!main.hidden)lastMenuY=scrollY
- main.hidden=cooking;custom.hidden=!cooking
+ if((sweet||cooking)&&!main.hidden)lastMenuY=scrollY
+ main.hidden=cooking||sweet;custom.hidden=!cooking
+ if(!cooking)window.loadPhotos(main)
+ if(sweet){
+  menuLink.removeAttribute('aria-current')
+  document.title='Kogowa | Sweet Section'
+  scrollTo({top:0,behavior:'instant'})
+  return
+ }
  document.title=cooking?'Kogowa | Customize':'Kogowa | Menu'
  if(cooking){
   if(!customLayout)custom.innerHTML='<div class="loading">Let’s cook…</div>'
   try{await (loading??=mountCustom());customLayout()}catch(e){loading=null;custom.innerHTML='<a href="#menu">Return to the menu</a>';console.error(e)}
  }
- scrollTo({top:cooking?0:lastMenuY,behavior:'instant'})
+ scrollTo({top:cooking?(returning?lastCustomY:0):lastMenuY,behavior:'instant'})
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 addEventListener('hashchange',route)

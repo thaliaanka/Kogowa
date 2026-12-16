@@ -371,6 +371,22 @@ matchMedia('(width < 960px)').addEventListener('change',layout)
 if(!groups.has(layers[162]))groups.set(layers[162],wrap(layers[162]));dialog.querySelector('.brand').append(miniature(layers[162],'cart-logo'))
 dialog.addEventListener('close',()=>badge.focus({preventScroll:true}))
 
-
-
-
+// Keep responsive transforms and hover effects on their own SVG groups.
+// Observe a stationary wrapper so all parts of a card enter together.
+function revealSection(nodes, positions){
+ if(!nodes.length || !('IntersectionObserver' in window) ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const pieces=nodes.map(node=>wrap(positions.get(node)||node))
+ const target=wrap(pieces[0])
+ pieces.forEach(piece=>piece.classList.add('reveal'))
+ const observer=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return
+   pieces.forEach(piece=>piece.classList.add('is-in'))
+   observer.disconnect()
+ },{threshold:.15})
+ observer.observe(target)
+}
+cards.forEach(card=>revealSection(card.nodes,groups))
+for(const id of [9,45,46,47,118,125,151,152,153,170,171,172]){
+ revealSection([layers[id]],groups)
+}
