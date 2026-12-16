@@ -55,6 +55,7 @@ function setShown(n,shown){
 }
 function layout(){
  groups.forEach(g=>g.removeAttribute('transform'))
+ for(let i=156;i<=163;i++)setShown(layers[i],false)
  const compact=innerWidth<960
  const width=compact?840:1728,height=compact?10530:6898
  art.setAttribute('viewBox',`0 0 ${width} ${height}`)
@@ -220,7 +221,7 @@ const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)
 const writeLocal=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
 const draft=readLocal('kogowa-picks',{})
 function saveDraft(){writeLocal('kogowa-picks',draft)}
-const hosted=location.protocol.startsWith('http')
+const hosted=location.port==='4714'
 let changed=false
 function restore(rows){
  cart.clear()
@@ -302,9 +303,8 @@ action(arrow,'Show Zest Fest',()=>{
  arrow.setAttribute('aria-label',nextDrinks?'Show Aqua Pop':'Show Zest Fest')
  layout()
 })
-for(const i of [152,153,154,159])action(layers[i],'Customize your order',()=>location.hash='customize')
-for(const i of [5,6,157])action(layers[i],'See menu',()=>layers[9].scrollIntoView({behavior:'auto'}))
-action(layers[162],'Back to top',()=>scrollTo({top:0,behavior:'auto'}))
+for(const i of [152,153,154])action(layers[i],'Customize your order',()=>location.hash='customize')
+for(const i of [5,6])action(layers[i],'See menu',()=>layers[9].scrollIntoView({behavior:'auto'}))
 // Keep art and controls in the same local coordinate space on resize.
 for(const button of art.querySelectorAll('[role=button]')){
  const label=button.dataset.label
