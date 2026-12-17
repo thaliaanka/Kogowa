@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Kogowa</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="Kogowa home"><img src="assets/images/logo.png" alt="Kogowa" /></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav__menu">
+      <ul class="nav__links">
+        <li><a href="about.html">Behind the Bite</a></li>
+        <li><a href="menu.html">Hungry?</a></li>
+        <li><a href="menu.html#customize">Lets Cook!</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="contact.html" class="is-active" aria-current="page">Contact Us</a></li>
+      </ul>
+      <a href="sweets.html" class="btn nav__cta">Sweet Section</a>
+      <a href="login.html" class="nav__user" aria-label="Sign in">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="15.5" r="6"/><path d="M8.5 32c2.5-5 6.6-7.4 11.5-7.4S29 27 31.5 32"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero hero--contact" aria-labelledby="contact-hero-title">
+      <img class="hero__img" src="assets/images/b9b11a081d3ab405a43b3be2e8e0e74a5a8a8861.png" alt="Kogowa corndogs with ketchup on a red-checkered tray" />
+      <div class="hero__content contact-hero__content">
+        <h1 class="display" id="contact-hero-title">Contact us now!</h1>
+        <a class="btn btn--yellow" href="tel:+9612666783">Call us!</a>
+      </div>
+    </section>
+    <div class="navy-band"></div>
+
+    <section class="contact-page grid-bg" aria-label="Contact Kogowa">
+      <div class="contact-page__info">
+        <div class="contact-page__intro">
+          <h2 class="display">Have a question?<br />We are here to help you!</h2>
+          <p>Contact us wherever<br />you are.</p>
+        </div>
+        <address class="contact-details">
+          <div>
+            <h3 class="display">Phone number</h3>
+            <a href="tel:+9612666783">+961 02 666 783</a>
+          </div>
+          <div>
+            <h3 class="display">Instagram</h3>
+            <a href="https://instagram.com/KogowaLebanon" target="_blank" rel="noopener">@KogowaLebanon</a>
+          </div>
+          <div>
+            <h3 class="display">Email</h3>
+            <a href="mailto:KogowaLebanon@gmail.com">KogowaLebanon@gmail.com</a>
+          </div>
+        </address>
+      </div>
+
+      <form class="contact-form" id="contact-form">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" autocomplete="name" required />
+
+        <label for="contact-phone">Number</label>
+        <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required />
+
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required />
+
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" required></textarea>
+
+        <p class="contact-form__status" id="contact-status" role="status" aria-live="polite"></p>
+        <button class="contact-form__submit" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer contact-footer">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C160 0 300 5 420 25S700 70 900 55 1240 10 1440 40V80H0Z"/></svg>
+    <div class="footer__inner">
+      <div class="footer__brand"><img class="footer__logo" src="assets/images/logo-footer.png" alt="Kogowa" /></div>
+      <div class="footer__col">
+        <h4>The Kogo World</h4>
+        <ul>
+          <li><a href="about.html">Behind the Bite</a></li>
+          <li><a href="menu.html">Hungry?</a></li>
+          <li><a href="menu.html#customize">Let’s Cook!</a></li>
+          <li><a href="sweets.html">Sweet Section</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Come on in!</h4>
+        <ul>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="contact.html" aria-current="page">Contact Us</a></li>
+        </ul>
+        <a class="footer__social" href="https://instagram.com/KogowaLebanon" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Kogowa Lebanon
+        </a>
+      </div>
+      <div class="footer__news">
+        <h4 class="display">Get the good stuff!</h4>
+        <p>New bites, special drops &amp; Kogowa news.</p>
+        <form class="footer__form" data-newsletter>
+          <input type="email" placeholder="Email Address" aria-label="Email address" required />
+        </form>
+        <p class="footer__copy">© 2025 Kogowa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

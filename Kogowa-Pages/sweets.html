@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Section | Kogowa</title>
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/sweets.css" />
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a href="index.html" class="nav__logo" aria-label="Kogowa home"><img src="assets/images/logo.png" alt="Kogowa" /></a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav__menu">
+      <ul class="nav__links">
+        <li><a href="about.html">Behind the Bite</a></li>
+        <li><a href="menu.html">Hungry?</a></li>
+        <li><a href="menu.html#customize">Lets Cook!</a></li>
+        <li><a href="reservation.html">Reservation</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <a href="sweets.html" class="btn nav__cta" aria-current="page">Sweet Section</a>
+      <a href="login.html" class="nav__user" aria-label="Sign in">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="15.5" r="6"/><path d="M8.5 32c2.5-5 6.6-7.4 11.5-7.4S29 27 31.5 32"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sweets-hero" aria-labelledby="sweets-hero-title">
+      <div class="sweets-hero__heading">
+        <h1 class="display" id="sweets-hero-title">Not your usual bite!</h1>
+        <p>New on the menu!!</p>
+      </div>
+      <div class="sweets-hero__word display" aria-hidden="true"><span class="sweets-hero__word--solid">MA</span><span class="sweets-hero__word--outline">CARO</span><span class="sweets-hero__word--solid">NS</span></div>
+      <div class="sweets-hero__photo sweets-hero__photo--one"><img src="assets/images/36f4a51e03c969de58233fbede77a80451fd0da1.png" alt="Orange and red macaron" /></div>
+      <div class="sweets-hero__photo sweets-hero__photo--two"><img src="assets/images/9f1ea96d1e414592f0021cdb67ae34981a7d93ca.png" alt="Chocolate macaron" /></div>
+      <div class="sweets-hero__photo sweets-hero__photo--three"><img src="assets/images/5b08eec907111bd00dde1727d2c5dc833cd1fdb6.png" alt="Red macaron" /></div>
+      <div class="sweets-hero__photo sweets-hero__photo--four"><img src="assets/images/2d52155255d40b19b81a4d5f4f13bc161e8b25e8.png" alt="Green macaron" /></div>
+      <div class="sweets-hero__photo sweets-hero__photo--five"><img src="assets/images/bac1261fa38ec597825f8992fa9a4cfcaae910bd.png" alt="Pink macaron with sprinkles" /></div>
+      <div class="sweets-hero__photo sweets-hero__photo--six"><img src="assets/images/976abfb869530368b498155a30d7222aea113c39.png" alt="Blue macaron" /></div>
+      <div class="sweets-hero__photo sweets-hero__photo--seven"><img src="assets/images/5aa262b1e3a0040efad901e56c574169d28f39b0.png" alt="Yellow macaron" /></div>
+    </section>
+
+    <section class="sweets-flavors" aria-labelledby="flavors-title">
+      <header class="sweets-section__heading">
+        <h2 class="display" id="flavors-title">Sweet to the core!</h2>
+        <p>Little bites, endless delights!</p>
+      </header>
+      <div class="sweets-flavors__grid">
+        <article class="sweet-card sweet-card--berry" data-sweet-item data-name="Berry Blush">
+          <div class="sweet-card__image-frame sweet-card__image-frame--berry"><img class="sweet-card__image" src="assets/images/5b08eec907111bd00dde1727d2c5dc833cd1fdb6.png" alt="Berry Blush red macaron" /></div>
+          <h3 class="display">Berry Blush</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Berry Blush">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Berry Blush">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--vanilla" data-sweet-item data-name="Vanilla Cloud">
+          <div class="sweet-card__image-frame sweet-card__image-frame--vanilla"><img class="sweet-card__image" src="assets/images/78f75dae99ebaea10473f447eefbefed73b0b236.png" alt="Vanilla macaron with a light topping" /></div>
+          <h3 class="display">Vanilla Cloud</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Vanilla Cloud">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Vanilla Cloud">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--pinky" data-sweet-item data-name="Pinky Promise">
+          <div class="sweet-card__image-frame sweet-card__image-frame--pinky"><img class="sweet-card__image" src="assets/images/bac1261fa38ec597825f8992fa9a4cfcaae910bd.png" alt="Pinky Promise pink macaron with sprinkles" /></div>
+          <h3 class="display">Pinky Promise</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Pinky Promise">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Pinky Promise">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--melt" data-sweet-item data-name="Melt Down">
+          <div class="sweet-card__image-frame sweet-card__image-frame--melt"><img class="sweet-card__image" src="assets/images/f017674c1e737c07ba4744fb25356824d2332af9.png" alt="Caramel-colored macaron" /></div>
+          <h3 class="display">Melt Down</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Melt Down">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Melt Down">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--grape" data-sweet-item data-name="Grape Escape">
+          <div class="sweet-card__image-frame sweet-card__image-frame--grape"><img class="sweet-card__image" src="assets/images/453c4a1b965c0a3494045b15a10834056ac46d9c.png" alt="Pale pink macaron" /></div>
+          <h3 class="display">Grape Escape</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Grape Escape">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Grape Escape">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--double" data-sweet-item data-name="Double Trouble">
+          <div class="sweet-card__image-frame sweet-card__image-frame--double"><img class="sweet-card__image" src="assets/images/36f4a51e03c969de58233fbede77a80451fd0da1.png" alt="Orange and red macaron" /></div>
+          <h3 class="display">Double Trouble</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Double Trouble">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Double Trouble">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--blue" data-sweet-item data-name="Blue-tiful">
+          <div class="sweet-card__image-frame sweet-card__image-frame--blue"><img class="sweet-card__image" src="assets/images/976abfb869530368b498155a30d7222aea113c39.png" alt="Blue macaron" /></div>
+          <h3 class="display">Blue-tiful</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Blue-tiful">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Blue-tiful">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+        <article class="sweet-card sweet-card--jungle" data-sweet-item data-name="Jungle Bite">
+          <div class="sweet-card__image-frame sweet-card__image-frame--jungle"><img class="sweet-card__image" src="assets/images/2128e0be959d5450a8edcab4819cd06cae2b7ea1.png" alt="Green macaron" /></div>
+          <h3 class="display">Jungle Bite</h3><p class="sweet-card__price">Price coming soon</p>
+          <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Jungle Bite">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Jungle Bite">+</button></div>
+          <button type="button" class="sweet-card__buy" data-buy>Buy now</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="sweets-boxes" aria-labelledby="boxes-title">
+      <header class="sweets-section__heading">
+        <h2 class="display" id="boxes-title">Box-o-licious!</h2>
+        <p>Your cravings perfectly boxed!</p>
+      </header>
+      <div class="sweets-boxes__grid">
+        <article class="sweet-box sweet-box--six" data-sweet-item data-name="Six Wishes">
+          <div class="sweet-box__frame sweet-box__frame--six"><img class="sweet-box__image" src="assets/images/c1ac22e905f00d335e4cebbef333f1343b4c93c6.png" alt="Box of six assorted macarons" /></div>
+          <div class="sweet-box__details">
+            <h3 class="display">Six Wishes</h3><p>Price coming soon</p>
+            <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Six Wishes box">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Six Wishes box">+</button></div>
+            <button type="button" class="sweet-card__buy" data-buy>Add</button>
+          </div>
+        </article>
+        <article class="sweet-box sweet-box--dozen" data-sweet-item data-name="The Happy Dozen">
+          <div class="sweet-box__frame sweet-box__frame--dozen"><img class="sweet-box__image" src="assets/images/0f6dd6f0c83551fca39b78d98f91960af31ec783.png" alt="Box of assorted macarons" /><strong class="sweet-box__badge">New</strong></div>
+          <div class="sweet-box__details">
+            <h3 class="display">The Happy Dozen</h3><p>Price coming soon</p>
+            <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Happy Dozen box">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Happy Dozen box">+</button></div>
+            <button type="button" class="sweet-card__buy" data-buy>Add</button>
+          </div>
+        </article>
+        <article class="sweet-box sweet-box--party" data-sweet-item data-name="Party Pack">
+          <div class="sweet-box__frame sweet-box__frame--party"><img class="sweet-box__image" src="assets/images/88ab4949be7780b7d91002a60954b8ed4d6c8a10.png" alt="Large assorted macaron party box" /></div>
+          <div class="sweet-box__details">
+            <h3 class="display">Party Pack</h3><p>Price coming soon</p>
+            <div class="sweet-card__actions"><button type="button" data-quantity="-1" aria-label="Remove one Party Pack">−</button><output aria-label="Quantity">1</output><button type="button" data-quantity="1" aria-label="Add one Party Pack">+</button></div>
+            <button type="button" class="sweet-card__buy" data-buy>Add</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sweets-outro">
+      <h2 class="display">Sweet to meet you!</h2>
+      <p>Enough scrolling, come taste!</p>
+      <a class="btn btn--yellow" href="about.html#location">Find our location</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C160 0 300 5 420 25S700 70 900 55 1240 10 1440 40V80H0Z"/></svg>
+    <div class="footer__inner">
+      <div class="footer__brand"><img class="footer__logo" src="assets/images/logo-footer.png" alt="Kogowa" /></div>
+      <div class="footer__col">
+        <h4>The Kogo World</h4>
+        <ul>
+          <li><a href="about.html">Behind the Bite</a></li>
+          <li><a href="menu.html">Hungry?</a></li>
+          <li><a href="menu.html#customize">Let’s Cook!</a></li>
+          <li><a href="sweets.html" aria-current="page">Sweet Section</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Come on in!</h4>
+        <ul>
+          <li><a href="reservation.html">Reservation</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <a class="footer__social" href="https://instagram.com/KogowaLebanon" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          Kogowa Lebanon
+        </a>
+      </div>
+      <div class="footer__news">
+        <h4 class="display">Get the good stuff!</h4>
+        <p>New bites, special drops &amp; Kogowa news.</p>
+        <form class="footer__form" data-newsletter>
+          <input type="email" placeholder="Email Address" aria-label="Email address" required />
+        </form>
+        <p class="footer__copy">© 2025 Kogowa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/main.js"></script>
+  <script src="js/sweets.js"></script>
+</body>
+</html>

@@ -16,11 +16,12 @@ When opening the repository root in VS Code, `.vscode/settings.json` sets the Li
 
 - `index.html`: Kogowa home page.
 - `menu.html`: interactive menu and custom order builder.
-- `about.html`, `reservation.html`, `login.html`, `register.html`: additional pages.
+- `sweets.html`: macaron flavors and assorted sweet boxes.
+- `about.html`, `contact.html`, `reservation.html`, `login.html`, `register.html`: additional pages.
 - `css/`: shared site styles, fonts, and menu styles.
 - `js/`: shared site interactions and menu/cart interactions.
 - `assets/images/`: site photography and fonts.
 - `assets/menu/`: SVG artwork used by the menu and order builder.
 - `server.cjs`: local-only web server and menu cart storage.
 
-The account, newsletter, and reservation forms are front-end prototypes; they do not send or save submissions.
+The contact form opens an email draft in the visitor’s email app. The account, newsletter, and reservation forms are front-end prototypes; they do not send or save submissions.

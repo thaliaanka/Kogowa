@@ -116,6 +116,8 @@ ul { list-style: none; }
   height: 4.2rem;
   padding: 0 2rem;
 }
+.nav__cta:hover,
+.nav__cta[aria-current="page"] { background: var(--red); }
 .nav__user { width: 4rem; height: 4rem; color: var(--yellow); display: grid; place-items: center; }
 .nav__user svg { width: 100%; height: 100%; }
 .nav__toggle { display: none; }
