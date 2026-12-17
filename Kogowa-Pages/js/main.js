@@ -160,7 +160,67 @@
     })
   );
 
-  /* ---------- Sign in / Register (front-end only: validates, nothing is sent or stored) ---------- */
+  /* ---------- Account profile (front-end prototype; passwords are never stored) ---------- */
+  const accountStateKey = "kogowaAccountState";
+
+  function readAccountState() {
+    const raw = localStorage.getItem(accountStateKey);
+    if (raw === null) return { profiles: {}, currentEmail: "" };
+    const state = JSON.parse(raw);
+    if (!state || typeof state !== "object" || Array.isArray(state) ||
+        !state.profiles || typeof state.profiles !== "object" || Array.isArray(state.profiles) ||
+        typeof state.currentEmail !== "string") {
+      throw new Error("Stored profile data is invalid.");
+    }
+    return state;
+  }
+
+  function profileNameFromEmail(email) {
+    return email.split("@")[0]
+      .replace(/[._+-]+/g, " ")
+      .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
+  }
+
+  function showProfile(profile) {
+    const root = document.querySelector("[data-profile-page]");
+    if (!root) return;
+    const notice = root.querySelector("[data-profile-notice]");
+    const greeting = root.querySelector("[data-profile-greeting]");
+    const name = root.querySelector("[data-profile-name]");
+    const phone = root.querySelector("[data-profile-phone]");
+    const signIn = root.querySelector("[data-profile-signin]");
+    const logOut = root.querySelector("[data-logout]");
+
+    if (!profile) {
+      greeting.textContent = "HELLO FRIEND!";
+      name.textContent = "Guest Profile";
+      phone.textContent = "Not provided";
+      notice.textContent = "Sign in or register to view your account details.";
+      notice.hidden = false;
+      signIn.hidden = false;
+      logOut.hidden = true;
+      return;
+    }
+
+    const fullName = profile.name.trim();
+    const firstName = fullName.split(/\s+/)[0] || fullName;
+    greeting.textContent = `HELLO ${firstName.toUpperCase()}!`;
+    name.textContent = fullName;
+    phone.textContent = profile.phone || "Not provided";
+    notice.hidden = true;
+    signIn.hidden = true;
+    logOut.hidden = false;
+  }
+
+  function updateProfileNavigation(state) {
+    if (!state.currentEmail) return;
+    document.querySelectorAll(".nav__user").forEach((link) => {
+      link.href = "profile.html";
+      link.setAttribute("aria-label", "Profile");
+    });
+  }
+
+  /* ---------- Sign in / Register ---------- */
   document.querySelectorAll("[data-auth]").forEach((form) => {
     const err = form.querySelector(".auth__error");
     form.addEventListener("submit", (e) => {
@@ -180,14 +240,87 @@
       }
       err.textContent = "";
       const isLogin = form.dataset.auth === "login";
+      const email = form.querySelector('[name="email"]').value.trim().toLowerCase();
+      const nameInput = form.querySelector('[name="name"]');
+      if (!isLogin && !nameInput.value.trim()) {
+        nameInput.classList.add("is-invalid");
+        nameInput.focus();
+        err.textContent = "Please enter your full name.";
+        return;
+      }
+      let state;
+      try {
+        state = readAccountState();
+      } catch {
+        err.textContent = "Your saved profile data could not be read. Clear this site's saved data and try again.";
+        return;
+      }
+
+      if (isLogin) {
+        const existing = state.profiles[email];
+        state.profiles[email] = existing || { name: profileNameFromEmail(email), email, phone: "" };
+      } else {
+        const name = nameInput.value.trim();
+        const phone = form.querySelector('[name="phone"]').value.trim();
+        state.profiles[email] = { name, email, phone };
+      }
+      state.currentEmail = email;
+      try {
+        localStorage.setItem(accountStateKey, JSON.stringify(state));
+      } catch {
+        err.textContent = "Your profile details couldn't be saved in this browser. Check storage settings and try again.";
+        return;
+      }
       showToast(isLogin ? "Welcome back, Kogo lover! 🌭" : "Welcome to the Kogo family! 🎉");
       form.reset();
-      setTimeout(() => { window.location.href = "index.html"; }, 1400);
+      setTimeout(() => { window.location.href = "profile.html"; }, 1400);
     });
     form.addEventListener("input", (e) => {
       if (e.target.checkValidity()) { e.target.classList.remove("is-invalid"); err.textContent = ""; }
     });
   });
+
+  const profileRoot = document.querySelector("[data-profile-page]");
+  try {
+    const state = readAccountState();
+    const currentProfile = state.currentEmail ? state.profiles[state.currentEmail] : null;
+    if (currentProfile && (typeof currentProfile.name !== "string" || typeof currentProfile.email !== "string")) {
+      throw new Error("Stored profile details are invalid.");
+    }
+    updateProfileNavigation(state);
+    showProfile(currentProfile);
+  } catch {
+    if (profileRoot) {
+      const notice = profileRoot.querySelector("[data-profile-notice]");
+      notice.textContent = "Your saved profile data could not be read. Clear this site's saved data and try again.";
+      notice.hidden = false;
+    }
+  }
+
+  const logOutButton = document.querySelector("[data-logout]");
+  if (logOutButton) {
+    logOutButton.addEventListener("click", () => {
+      let state;
+      try {
+        state = readAccountState();
+      } catch {
+        const notice = profileRoot.querySelector("[data-profile-notice]");
+        notice.textContent = "Your saved profile data could not be read, so you couldn't be signed out.";
+        notice.hidden = false;
+        return;
+      }
+      state.currentEmail = "";
+      try {
+        localStorage.setItem(accountStateKey, JSON.stringify(state));
+      } catch {
+        const notice = profileRoot.querySelector("[data-profile-notice]");
+        notice.textContent = "You couldn't be signed out because browser storage is unavailable.";
+        notice.hidden = false;
+        return;
+      }
+      window.location.href = "login.html";
+    });
+  }
 
   /* ---------- Reservation form ---------- */
   const resv = document.getElementById("resvForm");

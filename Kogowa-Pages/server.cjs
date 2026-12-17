@@ -10,7 +10,7 @@ const db = new DatabaseSync(process.env.KOGOWA_DB || path.join(root, "kogowa.sql
 db.exec("CREATE TABLE IF NOT EXISTS orders (session TEXT PRIMARY KEY, contents TEXT NOT NULL, updated INTEGER NOT NULL)");
 const get = db.prepare("SELECT contents FROM orders WHERE session=?");
 const save = db.prepare("INSERT OR REPLACE INTO orders VALUES(?,?,?)");
-const pages = new Set(["index.html", "about.html", "login.html", "register.html", "reservation.html", "menu.html"]);
+const pages = new Set(["index.html", "about.html", "login.html", "register.html", "reservation.html", "menu.html", "profile.html"]);
 const types = {
   html: "text/html",
   js: "text/javascript",
