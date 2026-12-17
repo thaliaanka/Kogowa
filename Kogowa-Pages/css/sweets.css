@@ -163,18 +163,19 @@
 
 .sweets-boxes {
   min-height: 102rem;
-  padding: 8.5rem 5.8rem 5rem;
+  padding: 7.5rem 5.8rem 5rem;
   background: var(--white);
   color: var(--navy);
 }
 
-.sweets-boxes .sweets-section__heading p { color: var(--red); }
+.sweets-boxes .sweets-section__heading h2 { font-size: 6.4rem; }
+.sweets-boxes .sweets-section__heading p { color: var(--red); font-size: 3.2rem; }
 
 .sweets-boxes__grid {
   position: relative;
   width: min(100%, 120rem);
   height: 68rem;
-  margin: 7rem auto 0;
+  margin: 4.4rem auto 0;
 }
 
 .sweet-box {
@@ -191,50 +192,73 @@
   width: 100%;
   aspect-ratio: 1.55;
   margin: 0 auto 10.5rem;
-  border-width: .8rem;
+  border-width: 1.5rem;
   border-style: solid;
   border-color: var(--yellow);
   background: var(--white);
   overflow: hidden;
 }
 
+.sweet-box__frame--dozen { aspect-ratio: 1.48; overflow: visible; border-color: #e0a111; }
+.sweet-box__frame-crop { position: absolute; inset: 0; overflow: hidden; }
+
 .sweet-box__image {
   position: absolute;
   display: block;
   max-width: none;
   object-fit: fill;
+  transform: scale(1.04);
 }
 
-.sweet-box--six { left: 0; }
-.sweet-box--six .sweet-box__frame { transform: rotate(-32deg); }
-.sweet-box--party { right: 0; }
-.sweet-box--party .sweet-box__frame { transform: rotate(32deg); }
+.sweet-box--six { left: -.5rem; width: 40rem; }
+.sweet-box--six .sweet-box__frame { aspect-ratio: 1.72; transform: rotate(-32deg); border-color: #e0a111; }
+.sweet-box--party { right: .2rem; width: 31rem; }
+.sweet-box--party .sweet-box__frame { aspect-ratio: 1; transform: translateX(-1.5rem) rotate(32deg); }
 .sweet-box__frame--six .sweet-box__image { top: -39%; left: -3.4%; width: 105.9%; height: 152.4%; }
 .sweet-box__frame--dozen .sweet-box__image { top: -75.9%; left: -19.6%; width: 135.9%; height: 215.5%; }
 .sweet-box__frame--party .sweet-box__image { top: -5.4%; left: -5.4%; width: 111.6%; height: 111.6%; }
 .sweet-box--dozen {
-  top: 7rem;
+  top: 6rem;
   left: 50%;
-  width: 48rem;
+  width: 46rem;
   transform: translateX(-50%);
 }
 
 .sweet-box__details { order: 1; }
-.sweet-box__details h3 { font-size: 2rem; }
-.sweet-box__details > p { margin-top: .5rem; color: var(--navy); font-size: 1.5rem; font-weight: 700; }
-.sweet-box--dozen .sweet-box__frame { order: 2; margin-bottom: 0; transform: none; }
-.sweet-box--dozen .sweet-box__details { margin-bottom: 10rem; }
-.sweet-box--dozen .sweet-card__buy { min-width: 7rem; background: var(--navy); }
+.sweet-box__details h3 { font-size: 3.3rem; }
+.sweet-box__details > p { color: var(--yellow); font-size: 2rem; font-weight: 700; }
+.sweet-box--six .sweet-box__details { transform: translateX(-9rem); }
+.sweet-box--dozen .sweet-box__details { transform: translateX(3rem); }
+.sweet-box__price { margin-top: .2rem; }
+.sweet-box__size { margin-top: -.1rem; }
+.sweet-box .sweet-card__actions output {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  min-width: 0;
+  place-items: center;
+  background: var(--navy);
+  color: var(--yellow);
+}
+.sweet-box__details .sweet-card__buy {
+  min-width: 10.5rem;
+  padding: .8rem 1.4rem;
+  background: var(--navy);
+}
+.sweet-box--dozen .sweet-box__frame { left: -1rem; order: 2; margin-bottom: 0; transform: none; }
+.sweet-box--dozen .sweet-box__details { margin-bottom: 5.5rem; }
 .sweet-box__badge {
   position: absolute;
-  top: -.9rem;
-  right: 1rem;
-  padding: .3rem .8rem;
+  z-index: 1;
+  top: -1.5rem;
+  right: 23%;
+  padding: .6rem 1rem;
   border-radius: .4rem;
   background: var(--red);
   color: var(--white);
-  font-size: 1.1rem;
+  font-size: 1.4rem;
 }
+.sweet-box--dozen .sweet-box__badge { transform: translateX(1rem); }
 
 .sweets-outro {
   padding: 9rem 2rem 8rem;
@@ -258,6 +282,8 @@
   .sweets-boxes { min-height: 0; }
   .sweets-section__heading h2 { font-size: clamp(3.4rem, 8vw, 4.8rem); }
   .sweets-section__heading p { font-size: 1.7rem; }
+  .sweets-boxes .sweets-section__heading h2 { font-size: clamp(3.4rem, 8vw, 4.8rem); }
+  .sweets-boxes .sweets-section__heading p { font-size: 1.7rem; }
   .sweets-flavors__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.6rem; margin-top: 3rem; }
   .sweet-card__image-frame { width: min(100%, 22rem); }
   .sweet-card h3 { font-size: 1.7rem; }
@@ -266,8 +292,14 @@
   .sweet-box__frame,
   .sweet-box--six .sweet-box__frame,
   .sweet-box--party .sweet-box__frame,
-  .sweet-box--dozen .sweet-box__frame { order: 0; margin-bottom: 2rem; transform: none; }
+  .sweet-box--dozen .sweet-box__frame { left: 0; order: 0; aspect-ratio: 1.55; margin-bottom: 2rem; transform: none; }
   .sweet-box--dozen .sweet-box__details { order: 1; margin-bottom: 2rem; }
+  .sweet-box--six .sweet-box__details,
+  .sweet-box--dozen .sweet-box__details { transform: none; }
+  .sweet-box--dozen .sweet-box__badge { transform: none; }
+  .sweet-box__details h3 { font-size: 2rem; }
+  .sweet-box__details > p { font-size: 1.5rem; }
+  .sweet-box__details .sweet-card__buy { min-width: 8.8rem; padding: .5rem 1.4rem; }
   .sweets-outro { padding: 6.4rem 2rem; }
   .sweets-outro h2 { font-size: clamp(3.8rem, 9vw, 5.4rem); }
   .sweets-outro p { font-size: 1.8rem; }
