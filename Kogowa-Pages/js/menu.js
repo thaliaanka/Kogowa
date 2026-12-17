@@ -120,7 +120,23 @@ dialog.innerHTML=`
  <footer><div class="total-line"><span>Cart total</span><strong id="amount" aria-live="polite"></strong></div><button id="more">Keep picking <span>→</span></button></footer>`
 const items=dialog.querySelector('#items'),cart=new Map()
 const badge=document.createElement('button')
-badge.id='bag';badge.hidden=true;badge.onclick=()=>review()
+badge.id='bag';badge.type='button';badge.hidden=true
+const notice=document.createElement('span')
+notice.id='cart-notice'
+notice.setAttribute('role','status')
+notice.hidden=true
+document.body.append(notice)
+let noticeTimer
+badge.addEventListener('click',event=>{
+ event.preventDefault()
+ event.stopPropagation()
+ notice.hidden=true
+ if(dialog.open)return
+ // Stop any smooth scrolling before focus moves to the modal.
+ window.scrollTo({left:scrollX,top:scrollY,behavior:'instant'})
+ badge.focus({preventScroll:true})
+ review()
+})
 document.body.append(badge)
 for(const id of ['close','more'])dialog.querySelector('#'+id).onclick=()=>dialog.close()
 function miniature(source,id){
@@ -247,7 +263,12 @@ function persist(){
 if(hosted&&readLocal('kogowa-pending',false))persist()
 function addToCart(key,qty){
  cart.set(key,Math.min(999,(cart.get(key)||0)+qty))
- persist();review(key)
+ persist()
+ updateTotal([...cart.values()].reduce((a,b)=>a+b,0))
+ notice.textContent='Added to cart!'
+ notice.hidden=false
+ clearTimeout(noticeTimer)
+ noticeTimer=setTimeout(()=>notice.hidden=true,2400)
 }
 addEventListener('storage',e=>{if(e.key===storageKey){restore(readLocal(storageKey,[]));if(dialog.open)review()}})
 
@@ -348,8 +369,24 @@ matchMedia('(width < 960px)').addEventListener('change',layout)
 
 
 if(!groups.has(layers[162]))groups.set(layers[162],wrap(layers[162]));dialog.querySelector('.brand').append(miniature(layers[162],'cart-logo'))
-dialog.addEventListener('close',()=>{if(!badge.hidden)pop(badge)})
+dialog.addEventListener('close',()=>badge.focus({preventScroll:true}))
 
-
-
-
+// Keep responsive transforms and hover effects on their own SVG groups.
+// Observe a stationary wrapper so all parts of a card enter together.
+function revealSection(nodes, positions){
+ if(!nodes.length || !('IntersectionObserver' in window) ||
+    matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const pieces=nodes.map(node=>wrap(positions.get(node)||node))
+ const target=wrap(pieces[0])
+ pieces.forEach(piece=>piece.classList.add('reveal'))
+ const observer=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return
+   pieces.forEach(piece=>piece.classList.add('is-in'))
+   observer.disconnect()
+ },{threshold:.15})
+ observer.observe(target)
+}
+cards.forEach(card=>revealSection(card.nodes,groups))
+for(const id of [9,45,46,47,118,125,151,152,153,170,171,172]){
+ revealSection([layers[id]],groups)
+}

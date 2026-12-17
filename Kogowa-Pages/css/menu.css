@@ -28,7 +28,12 @@ main{width:100%;max-width:none;margin:auto}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}
 @media(max-width:500px){dialog{box-sizing:border-box;width:90%;padding:20px}dialog button{min-height:44px}}
 :root{--blue:#233b77;--gold:#ffb505;--red:#c3292a;--display:Impact,Haettenschweiler,'Arial Black',sans-serif}
-body:has(dialog[open]){overflow:hidden}
+html{scrollbar-gutter:stable}
+html:has(dialog[open]){overflow:hidden;scroll-behavior:auto}
+#bag{touch-action:manipulation;isolation:isolate}
+#bag:hover{filter:brightness(1.06)}
+#cart-notice{position:fixed;bottom:84px;right:16px;z-index:4;pointer-events:none;padding:8px 14px;border:2px solid var(--blue);border-radius:22px;background:var(--red);color:white;font:18px var(--display)}
+@media(max-width:500px){#cart-notice{bottom:62px;right:8px;font-size:16px}}
 dialog{box-sizing:border-box;width:min(480px,94vw);max-height:90dvh;padding:0;overflow:hidden;border:4px solid var(--blue);border-radius:28px;background:#fffaf0;box-shadow:0 7px 0 var(--blue),0 18px 60px #07153466}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#091942b0;backdrop-filter:blur(4px)}
@@ -66,7 +71,7 @@ dialog footer{padding:16px 22px 22px}
  dialog[open]{animation:cartIn .52s cubic-bezier(.25,.9,.35,1.22)}
  dialog h2:before,dialog h2:after{animation:twinkle 2.5s ease-in-out infinite alternate}
  dialog h2:after{animation-delay:-1.2s}
- #more:hover,#bag:hover{transform:translateY(-3px) rotate(-1deg)}
+ #more:hover{transform:translateY(-3px) rotate(-1deg)}
  .step button:hover{transform:scale(1.1)}
 }
 @keyframes bob{50%{translate:0 -6px;rotate:1.4deg}}
@@ -104,7 +109,8 @@ dialog[open]{animation:none}
 .nav-hover:hover,.nav-hover[role=button]:hover,.nav-hover:focus-visible{filter:brightness(0) invert(1);transform:none}
 main[hidden]{display:block;position:fixed;left:-300vw;top:0;width:100%;pointer-events:none;visibility:hidden}
 .custom-area[role=button]:hover{transform:none;fill:#ffb50522;filter:none}
-.custom-area.choice[aria-pressed=true]{stroke:#233b77;stroke-width:7px;stroke-dasharray:12 5;fill:#ffb50518}
+.custom-area.choice[aria-pressed=true]{fill:#ffb50508}
+.custom-area[aria-disabled=true]{cursor:default;fill:#ffffff70}
 .custom-text,.loading{font-family:var(--display);text-transform:uppercase;pointer-events:none}
 .loading{text-align:center;padding:20vh 0;font-size:32px}
 #customize [role=button]{touch-action:manipulation}
@@ -133,3 +139,12 @@ dialog footer{flex:none;padding-top:10px}
 #bag{font-variant-numeric:tabular-nums}
 @media(max-width:380px){.line-cost strong{font-size:18px}.step button{min-height:32px;width:32px;height:32px}.pic{width:42px;height:42px}.total-line{font-size:20px}dialog footer{padding:4px 12px 14px}}
 @media(max-height:500px){.total-line{padding:4px 0;font-size:18px}.total-line strong{font-size:22px}#more{padding-block:4px}}
+
+.sweet-picks{padding:calc(var(--nav-h) + 40px) 5% 110px;text-align:center;background:var(--yellow);min-height:90vh;color:var(--navy)}
+.sweet-picks h1{font-size:clamp(44px,7vw,98px)}
+.sweet-picks>div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:32px auto}
+.sweet-picks article{display:block;background:white;border:5px solid var(--navy);border-radius:28px;padding:22px;width:min(100%,320px)}
+.sweet-picks img{width:100%;height:200px;object-fit:contain}.sweet-picks p{text-align:center}
+.sweet-picks h3{font-size:32px;margin-top:16px}
+.sweet-picks p,.sweet-picks>a{font-size:20px;font-weight:700;margin:12px 0}
+.sweet-picks>a{text-decoration:underline;color:inherit}
